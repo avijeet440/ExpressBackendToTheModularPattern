@@ -24,7 +24,10 @@ const getSingleUserFromDB = async (id: string) => {
   return result;
 };
 
-const updateUserFromDB = async (id: string, bodyInformation: any) => {
+const updateUserFromDB = async (
+  id: string,
+  bodyInformation: Partial<IUser>,
+) => {
   const { name, password, age, is_Active } = bodyInformation;
   const result = await pool.query(
     `

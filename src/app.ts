@@ -4,6 +4,7 @@ import express, { Application, Request, Response } from "express";
 import { pool } from "./db";
 import config from "./config";
 import { userRoute } from "./modules/users/user.route";
+import { profileRoute } from "./modules/profile/profile.route";
 // import { Pool } from "pg";
 const app: Application = express();
 // const port = 5000;
@@ -24,6 +25,8 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/api/v1/users", userRoute);
+app.use("/api/v1/profile", profileRoute);
+
 
 
 
