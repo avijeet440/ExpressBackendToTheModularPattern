@@ -5,6 +5,7 @@ import { userService } from "./user.service";
 //Insert a users table's values from client to  the  dadabase
 const createUser = async (req: Request, res: Response) => {
   try {
+   
     const result = await userService.createUserIntoDB(req.body);
     console.log(result);
     res.status(201).json({
@@ -25,13 +26,14 @@ const createUser = async (req: Request, res: Response) => {
 // Get all data from database using the query
 const getAllUsers = async (req: Request, res: Response) => {
   try {
+    // console.log(req);
     const result = await userService.getAllUsersFromDB();
     res.status(200).json({
       success: true,
       message: "USER FETCHED SUCCESSFULLY!!",
       data: result.rows,
     });
-    console.log(result);
+    // console.log(result);
   } catch (error: any) {
     res.status(500).json({
       success: true,

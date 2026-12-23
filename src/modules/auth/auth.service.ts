@@ -13,8 +13,8 @@ const loginUserIntoDB = async (bodyInformation: Login) => {
   const { email, password } = bodyInformation;
 
   const user = await pool.query(`SELECT * FROM users WHERE email=$1`, [email]);
-  console.log(user);
-  console.log(user.rows[0]);
+  // console.log(user);
+  // console.log(user.rows[0]);
 
   //   console.log(user.rows[0]);
   if (user.rowCount === 0) {

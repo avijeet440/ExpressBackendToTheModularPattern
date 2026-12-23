@@ -1,0 +1,24 @@
+
+Method:GET | URL: /api/v1/users | Time: 1798046925365
+
+Method:GET | URL: /api/v1/profile | Time: 1798046943813
+
+Method:GET | URL: /api/v1/users/15 | Time: 1798046957113
+
+Method:GET | URL: / | Time: 1798047011001
+
+Method:GET | URL: / | Time: 1798047029306
+
+Method:GET | URL: / | Time: 1798047054621
+
+Method:GET | URL: /api/v1/users | Time: 1798047064254
+
+Method:GET | URL: /api/v1/users | Time: 1798047067313
+
+Method:GET | URL: /api/v1/users | Time: 1798047446553
+
+Method:GET | URL: / | Time: 1798047453957
+
+Method:GET | URL: /api/v1/users/15 | Time: 1798047525976
+
+Method:GET | URL: /api/v1/profile | Time: 1798047544400
