@@ -1,13 +1,22 @@
 import { pool } from "../../db";
 import { IUser } from "./user.interface";
+import bcrypt from "bcryptjs";
 
 const createUserIntoDB = async (bodyInformation: IUser) => {
   //   console.log(req.body);
   const { name, email, password, age } = bodyInformation;
+  //hashing password
+  const hashPassword = await bcrypt.hash(password, 10);
+  //   console.log(hash);
   const result = await pool.query(
-    ` INSERT INTO users (name,email,password,age) VALUES($1,$2,$3,$4) RETURNING *`,
-    [name, email, password, age],
+    ` INSERT INTO users (name,email,password,age) VALUES($1,$2,$3,$4) RETURNING *  `,
+    //keep the hashedPassword to your NEONDB database
+    [name, email, hashPassword, age],
   );
+
+  //use delete method to ommit the password in response
+  delete result.rows[0].password;
+  //   delete result.rows[0].age;
   return result;
 };
 
@@ -28,7 +37,8 @@ const updateUserFromDB = async (
   id: string,
   bodyInformation: Partial<IUser>,
 ) => {
-  const { name, password, age, is_Active } = bodyInformation;
+  const { name, password, age, is_active } = bodyInformation;
+  const hashedPassword = password ? await bcrypt.hash(password, 10) : null;
   const result = await pool.query(
     `
         UPDATE users 
@@ -36,10 +46,10 @@ const updateUserFromDB = async (
         name =  COALESCE($1, name),
         password =  COALESCE($2, password),
         age = COALESCE($3,age),
-        is_Active= COALESCE($4, is_Active),
+        is_active= COALESCE($4, is_active),
         updated_at = NOW()
         WHERE id = $5 RETURNING * `,
-    [name ?? null, password ?? null, age ?? null, is_Active ?? null, id],
+    [name ?? null, hashedPassword ?? null, age ?? null, is_active ?? null, id],
   );
   return result;
 };
