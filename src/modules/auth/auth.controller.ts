@@ -9,7 +9,7 @@ const loginUser = async (req: Request, res: Response) => {
       message: "User logged in successFully!",
       data: result,
     });
-    console.log(result);
+    // console.log(result);
   } catch (error: any) {
     res.status(500).json({
       success: true,

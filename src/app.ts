@@ -29,6 +29,7 @@ app.use(logger);
 app.get("/", (req: Request, res: Response) => {
   //   res.send("this is root route");
   // console.log(req);
+  // console.log(req.headers);
   res.status(200).json({
     success: true,
     message: "this is root route",

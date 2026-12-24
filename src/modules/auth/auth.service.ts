@@ -15,6 +15,7 @@ const loginUserIntoDB = async (bodyInformation: Login) => {
   const user = await pool.query(`SELECT * FROM users WHERE email=$1`, [email]);
   // console.log(user);
   // console.log(user.rows[0]);
+  console.log(user.rows[0].role);
 
   //   console.log(user.rows[0]);
   if (user.rowCount === 0) {
@@ -30,11 +31,12 @@ const loginUserIntoDB = async (bodyInformation: Login) => {
     throw new Error("Access Denied!!");
   }
 
-  const { id, name } = user.rows[0];
-  const jwtPayload = { id, name, email: user.rows[0].email };
+  const { id, name, role,age } = user.rows[0];
+  const jwtPayload = { id, name, email: user.rows[0].email, role,age };
   const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {
     expiresIn: "1d",
   });
+
   delete user.rows[0].password;
   return { accessToken, user: user.rows[0] };
 };
