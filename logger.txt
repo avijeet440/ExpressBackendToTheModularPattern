@@ -322,3 +322,13 @@ Method:POST | URL: /api/v1/auth/refresh-token | Time: 1798204799860
 Method:POST | URL: /api/v1/auth/login | Time: 1798204803250
 
 Method:POST | URL: /api/v1/auth/refresh-token | Time: 1798204819754
+
+Method:POST | URL: /api/v1/auth/login | Time: 1798224337546
+
+Method:POST | URL: /api/v1/auth/refresh-token | Time: 1798224342303
+
+Method:POST | URL: /api/v1/auth/login | Time: 1798225425011
+
+Method:POST | URL: /api/v1/auth/refresh-token | Time: 1798225427283
+
+Method:DELETE | URL: /api/v1/users/17 | Time: 1798225450245

@@ -1,11 +1,14 @@
 import { Request, Response } from "express";
 import { profileService } from "./profile.service";
+import { sendResponse } from "../../utils/sendResponse";
 
 const createUserProfile = async (req: Request, res: Response) => {
   try {
     const result = await profileService.createUserProfileIntoDB(req.body);
     console.log(result);
-    res.status(201).json({
+
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "USER profile CREATED!!",
       data: result.rows[0],
@@ -13,8 +16,9 @@ const createUserProfile = async (req: Request, res: Response) => {
     console.log(result);
     //   console.log(password);
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });

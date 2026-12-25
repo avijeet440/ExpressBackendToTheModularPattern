@@ -3,6 +3,7 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 import config from "../config";
 import { pool } from "../db";
 import { Role } from "../types";
+import { sendResponse } from "../utils/sendResponse";
 const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -40,15 +41,26 @@ const auth = (...roles: Role[]) => {
       //   console.log(user.rows[0]);
 
       if (user.rowCount === 0) {
-        return res.status(404).json({
+        /* return res.status(404).json({
           success: false,
           message: "User not found",
+        });
+ */
+        return sendResponse(res, {
+          statusCode: 404,
+          success: false,
+          message: "USER NOT FOUND!!",
         });
       }
       delete user.rows[0].password;
 
       if (!user.rows[0].is_active) {
-        return res.status(403).json({
+        /*   return res.status(403).json({
+          success: false,
+          message: "Forbidden!!",
+        }); */
+        return sendResponse(res, {
+          statusCode: 403,
           success: false,
           message: "Forbidden!!",
         });
@@ -57,7 +69,12 @@ const auth = (...roles: Role[]) => {
       //console.log(req);
       //req:{body:undefined,}
       if (roles.length && !roles.includes(user.rows[0].role)) {
-        return res.status(401).json({
+       /*  return res.status(401).json({
+          success: false,
+          message: "Unauthorized access!!",
+        }); */
+        return sendResponse(res, {
+          statusCode: 404,
           success: false,
           message: "Unauthorized access!!",
         });

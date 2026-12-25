@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { authService } from "./auth.service";
+import { sendResponse } from "../../utils/sendResponse";
 
 const loginUser = async (req: Request, res: Response) => {
   try {
@@ -18,14 +19,17 @@ const loginUser = async (req: Request, res: Response) => {
         domain: "localhost", //.example.com,in production
       },
     );
-    res.status(200).json({
+
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "User logged in successFully!",
       data: result,
     });
     // console.log(result);
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
       message: error?.message,
       error: error,
@@ -41,14 +45,21 @@ const generateAccessToken = async (req: Request, res: Response) => {
       req.cookies.refreshToken,
     );
 
-    res.status(200).json({
+    /*  res.status(200).json({
+      success: true,
+      message: "AccessToken generated  successFully!",
+      data: result,
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "AccessToken generated  successFully!",
       data: result,
     });
     // console.log(result);
   } catch (error: any) {
-    res.status(500).json({
+    sendResponse(res, {
+      statusCode: 500,
       success: false,
       message: error?.message,
       error: error,

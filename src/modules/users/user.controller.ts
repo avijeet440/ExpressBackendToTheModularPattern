@@ -1,21 +1,29 @@
 import { Request, Response } from "express";
 import { pool } from "../../db";
 import { userService } from "./user.service";
+import { sendResponse } from "../../utils/sendResponse";
 
 //Insert a users table's values from client to  the  dadabase
 const createUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.createUserIntoDB(req.body);
     // console.log(result);
-    res.status(201).json({
+    /* res.status(201).json({
+      success: true,
+      message: "USER CREATED!!",
+      data: result.rows[0],
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "USER CREATED!!",
       data: result.rows[0],
     });
     //   console.log(password);
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });
@@ -28,15 +36,22 @@ const getAllUsers = async (req: Request, res: Response) => {
     // console.log(req);
     console.log("From controller:", req.user);
     const result = await userService.getAllUsersFromDB();
-    res.status(200).json({
+    /*  res.status(200).json({
       success: true,
       message: "USER FETCHED SUCCESSFULLY!!",
       data: result.rows,
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "USER FETCHED SUCCESSFULLY!!",
+      data: result.rows[0],
     });
     // console.log(result);
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });
@@ -50,23 +65,35 @@ const getSingleUser = async (req: Request, res: Response) => {
 
     const result = await userService.getSingleUserFromDB(id as string);
     if (result.rowCount === 0) {
-      /*    console.log(result); */
+      /*    console.log(result);
       res.status(404).json({
         success: false,
         message: "USER NOT FOUND!!",
         // data: result.rows[0],
+      }); */
+      sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "USER NOT FOUND!!",
       });
     }
 
-    console.log(result);
+    /*    console.log(result);
     res.status(200).json({
+      success: true,
+      message: "USER FETCHED SUCCESSFULLY!!",
+      data: result.rows,
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "USER FETCHED SUCCESSFULLY!!",
       data: result.rows,
     });
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });
@@ -81,21 +108,28 @@ const updateUser = async (req: Request, res: Response) => {
     const result = await userService.updateUserFromDB(id as string, req.body);
     if (result.rowCount === 0) {
       /*    console.log(result); */
-      res.status(404).json({
+      sendResponse(res, {
+        statusCode: 404,
         success: false,
         message: "USER NOT FOUND!!",
-        // data: result.rows[0],
       });
     }
-    console.log(result);
+    /* console.log(result);
     res.status(200).json({
+      success: true,
+      message: "USER updated SUCCESSFULLY!!",
+      data: result.rows[0],
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "USER updated SUCCESSFULLY!!",
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });
@@ -110,21 +144,28 @@ const deleteUser = async (req: Request, res: Response) => {
 
     if (result.rowCount === 0) {
       /*    console.log(result); */
-      res.status(404).json({
+      sendResponse(res, {
+        statusCode: 404,
         success: false,
         message: "USER NOT FOUND!!",
-        // data: result.rows[0],
       });
     }
-    console.log(result);
+    /*   console.log(result);
     res.status(200).json({
+      success: true,
+      message: "USER DELETED SUCCESSFULLY!!",
+      data: result.rows[0],
+    }); */
+    sendResponse(res, {
+      statusCode: 200,
       success: true,
       message: "USER DELETED SUCCESSFULLY!!",
       data: result.rows[0],
     });
   } catch (error: any) {
-    res.status(500).json({
-      success: true,
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
       message: error?.message,
       error: error,
     });
