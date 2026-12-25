@@ -28,7 +28,7 @@ const auth = (...roles: Role[]) => {
 
       const decode = jwt.verify(
         token as string,
-        config.jwt_secret,
+        config.access_secret,
       ) as JwtPayload;
 
       console.log(decode);

@@ -4,6 +4,20 @@ import { authService } from "./auth.service";
 const loginUser = async (req: Request, res: Response) => {
   try {
     const result = await authService.loginUserIntoDB(req.body);
+    const { refreshToken } = result;
+    res.cookie(
+      "refreshToken",
+      refreshToken,
+
+      {
+        secure: false, //http = false, https= true jokhon amra locale chalabo takhon secure false ar production e true.
+        httpOnly: true, // httpOnly: true, httpOnly is used to prevent xss attack
+        sameSite: "lax", // "none","strict","lax" Prevent CSRF
+        //  maxAge:
+        path: "/",
+        domain: "localhost"//.example.com,in production
+      },
+    );
     res.status(200).json({
       success: true,
       message: "User logged in successFully!",
@@ -12,7 +26,7 @@ const loginUser = async (req: Request, res: Response) => {
     // console.log(result);
   } catch (error: any) {
     res.status(500).json({
-      success: true,
+      success: false,
       message: error?.message,
       error: error,
     });

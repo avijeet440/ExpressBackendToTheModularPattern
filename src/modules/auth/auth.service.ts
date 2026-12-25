@@ -31,14 +31,17 @@ const loginUserIntoDB = async (bodyInformation: Login) => {
     throw new Error("Access Denied!!");
   }
 
-  const { id, name, role,age } = user.rows[0];
-  const jwtPayload = { id, name, email: user.rows[0].email, role,age };
-  const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {
-    expiresIn: "1d",
+  const { id, name, role, age } = user.rows[0];
+  const jwtPayload = { id, name, email: user.rows[0].email, role, age };
+  const accessToken = jwt.sign(jwtPayload, config.access_secret, {
+    expiresIn: "1h",
+  });
+  const refreshToken = jwt.sign(jwtPayload, config.refresh_secret, {
+    expiresIn: "10d",
   });
 
   delete user.rows[0].password;
-  return { accessToken, user: user.rows[0] };
+  return { accessToken, refreshToken, user: user.rows[0] };
 };
 
 export const authService = {

@@ -13,12 +13,22 @@ import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
 import fs from "fs";
 import { logger } from "./middleware/logger";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
 // import { Pool } from "pg";
+import cors from "cors";
 const app: Application = express();
 // const port = 5000;
 
 // Built-in/custom middle-ware
 //we can use third-party middleware
+// Adds headers: Access-Control-Allow-Origin: *
+
+const corsOptions = {
+  origin: ["http://localhost:3000"],
+  optionsSuccessStatus: 200, //
+};
+app.use(cors(corsOptions));
+
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
@@ -41,4 +51,6 @@ app.use("/api/v1/users", userRoute);
 app.use("/api/v1/profile", profileRoute);
 app.use("/api/v1/auth", authRoute);
 
+// Global Error Handling Middleware
+app.use(globalErrorHandler);
 export default app;
