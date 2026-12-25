@@ -14,6 +14,7 @@ import { authRoute } from "./modules/auth/auth.route";
 import fs from "fs";
 import { logger } from "./middleware/logger";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import cookieParser from "cookie-parser";
 // import { Pool } from "pg";
 import cors from "cors";
 const app: Application = express();
@@ -28,7 +29,7 @@ const corsOptions = {
   optionsSuccessStatus: 200, //
 };
 app.use(cors(corsOptions));
-
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));

@@ -6,7 +6,7 @@ import { Role } from "../types";
 const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      console.log(roles);
+      // console.log(roles);
       //   console.log("This is protected route!");
       //   console.log(req);
       //1 Check if the token exist

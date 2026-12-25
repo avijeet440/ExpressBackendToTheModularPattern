@@ -15,7 +15,7 @@ const loginUser = async (req: Request, res: Response) => {
         sameSite: "lax", // "none","strict","lax" Prevent CSRF
         //  maxAge:
         path: "/",
-        domain: "localhost"//.example.com,in production
+        domain: "localhost", //.example.com,in production
       },
     );
     res.status(200).json({
@@ -33,6 +33,30 @@ const loginUser = async (req: Request, res: Response) => {
   }
 };
 
+const generateAccessToken = async (req: Request, res: Response) => {
+  try {
+    // console.log(req.cookies);
+    console.log(req.cookies.refreshToken);
+    const result = await authService.generateAccessToken(
+      req.cookies.refreshToken,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "AccessToken generated  successFully!",
+      data: result,
+    });
+    // console.log(result);
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const authController = {
   loginUser,
+  generateAccessToken,
 };
